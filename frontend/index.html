@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Neon Tic Tac Toe</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div id="app">
+
+  <!-- ============ MAIN MENU ============ -->
+  <section class="screen active" id="screen-menu">
+    <h1 class="logo"><span class="logo-x">X</span><span class="logo-o">O</span> Tic Tac Toe</h1>
+    <p class="tagline">Pick how you want to play</p>
+
+    <div class="menu-list">
+      <button class="menu-btn" data-action="go-ai">
+        <span class="menu-icon">🤖</span>
+        <span class="menu-text">
+          <span class="menu-title">Play vs AI</span>
+          <span class="menu-sub">Choose a difficulty and battle the computer</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-btn" data-action="go-local">
+        <span class="menu-icon">👥</span>
+        <span class="menu-text">
+          <span class="menu-title">Pass &amp; Play</span>
+          <span class="menu-sub">Two players, one device, no link needed</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-btn" data-action="go-create">
+        <span class="menu-icon">🔗</span>
+        <span class="menu-text">
+          <span class="menu-title">Play Online — Create Room</span>
+          <span class="menu-sub">Get a link/code and invite a friend</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+
+      <button class="menu-btn" data-action="go-join">
+        <span class="menu-icon">🔑</span>
+        <span class="menu-text">
+          <span class="menu-title">Play Online — Join Room</span>
+          <span class="menu-sub">Have a code? Enter it here</span>
+        </span>
+        <span class="menu-arrow">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ AI DIFFICULTY ============ -->
+  <section class="screen" id="screen-difficulty">
+    <button class="back-btn" data-action="back-menu">‹ Back</button>
+    <h2 class="section-title">Choose difficulty</h2>
+    <div class="menu-list">
+      <button class="menu-btn diff-btn" data-diff="easy">
+        <span class="menu-icon">🙂</span>
+        <span class="menu-text">
+          <span class="menu-title">Easy</span>
+          <span class="menu-sub">AI moves at random</span>
+        </span>
+      </button>
+      <button class="menu-btn diff-btn" data-diff="medium">
+        <span class="menu-icon">😐</span>
+        <span class="menu-text">
+          <span class="menu-title">Medium</span>
+          <span class="menu-sub">AI plays smart, sometimes slips up</span>
+        </span>
+      </button>
+      <button class="menu-btn diff-btn" data-diff="hard">
+        <span class="menu-icon">😈</span>
+        <span class="menu-text">
+          <span class="menu-title">Unbeatable</span>
+          <span class="menu-sub">Perfect play — the best you can do is draw</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ JOIN ROOM ============ -->
+  <section class="screen" id="screen-join">
+    <button class="back-btn" data-action="back-menu">‹ Back</button>
+    <h2 class="section-title">Join a room</h2>
+    <p class="tagline">Ask your friend for their 5-character room code</p>
+    <div class="join-form">
+      <input type="text" id="join-code-input" maxlength="5" placeholder="XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <button class="primary-btn" id="join-room-btn">Join</button>
+    </div>
+    <p class="error-text" id="join-error"></p>
+  </section>
+
+  <!-- ============ WAITING ROOM (host) ============ -->
+  <section class="screen" id="screen-waiting">
+    <button class="back-btn" data-action="leave-room">‹ Cancel</button>
+    <h2 class="section-title">Room created</h2>
+    <p class="tagline">Share this with your friend</p>
+
+    <div class="room-code-box">
+      <span id="room-code-display">-----</span>
+    </div>
+
+    <div class="share-row">
+      <button class="primary-btn" id="copy-link-btn">Copy invite link</button>
+      <button class="primary-btn ghost" id="share-btn">Share…</button>
+    </div>
+
+    <div class="waiting-status">
+      <span class="spinner"></span>
+      Waiting for opponent to join…
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen" id="screen-game">
+    <div class="game-topbar">
+      <button class="back-btn" data-action="leave-room">‹ Menu</button>
+      <span class="mode-label" id="mode-label"></span>
+      <button class="icon-btn" id="restart-btn" title="Restart">⟲</button>
+    </div>
+
+    <div class="players-bar">
+      <div class="player-card sym-x" id="card-x">
+        <span class="player-symbol">X</span>
+        <span class="player-name" id="name-x">Player 1</span>
+        <span class="player-score" id="score-x">0</span>
+      </div>
+
+      <div class="turn-dots" id="turn-dots">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="player-card sym-o" id="card-o">
+        <span class="player-symbol">O</span>
+        <span class="player-name" id="name-o">Player 2</span>
+        <span class="player-score" id="score-o">0</span>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <button class="cell" data-index="0"></button>
+      <button class="cell" data-index="1"></button>
+      <button class="cell" data-index="2"></button>
+      <button class="cell" data-index="3"></button>
+      <button class="cell" data-index="4"></button>
+      <button class="cell" data-index="5"></button>
+      <button class="cell" data-index="6"></button>
+      <button class="cell" data-index="7"></button>
+      <button class="cell" data-index="8"></button>
+    </div>
+
+    <p class="status-text" id="status-text">Your turn</p>
+  </section>
+
+</div>
+
+<!-- ============ GAME OVER MODAL ============ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">You win!</h2>
+    <p id="modal-sub">Great game.</p>
+    <div class="modal-actions">
+      <button class="primary-btn" id="modal-rematch-btn">Play again</button>
+      <button class="primary-btn ghost" id="modal-menu-btn">Main menu</button>
+    </div>
+    <p class="waiting-status" id="modal-waiting" style="display:none;">
+      <span class="spinner"></span> Waiting for opponent…
+    </p>
+  </div>
+</div>
+
+<!-- Toast for copy-link feedback -->
+<div class="toast" id="toast"></div>
+
+<!-- config.js sets window.BACKEND_URL — edit that file if frontend/backend are hosted separately -->
+<script src="config.js"></script>
+<!-- Loaded from your own backend (Socket.io serves this automatically) rather than
+     an external CDN, so it works even with no internet access to third-party sites.
+     If you host the frontend on a SEPARATE server from the backend, change this src
+     to match BACKEND_URL, e.g. src="https://your-backend.com/socket.io/socket.io.js" -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="ai.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
